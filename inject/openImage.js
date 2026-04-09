@@ -70,9 +70,9 @@ function main() {
     }
   }
 
-  const link = found.getAttribute("href");
+  found.click();
 
-  window.open(link, "_self");
+  setTimeout(() => { window.close(); }, 1);
 }
 
 main();

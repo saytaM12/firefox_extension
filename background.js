@@ -40,43 +40,15 @@ function workOnTabs() {
 
 function downloadAll() {
   getAllTabs().then((tabs) => {
-    let file;
-    let url;
-    let download = false;
-
     tabs.forEach((tab) => {
-      url = tab.url;
-      if (tab.url.includes(".gelbooru.com/images/")) {
-        download = true;
-        file = "culture/" + url.substring(url.lastIndexOf("/") + 1);
-      } else if (tab.url.includes("https://wimg.rule34.xxx//images/")) {
-        download = true;
-        file =
-          "culture/" +
-          url.substring(url.lastIndexOf("/") + 1, url.indexOf("?"));
-      } else if (tab.url.includes("https://lolibooru.moe/image/")) {
-        download = true;
-        file = url.substring(28);
-        file = file.substring(0, file.indexOf("/"));
-        file += url.substring(url.lastIndexOf("."));
-        file = "culture/" + file;
-      } else if (tab.url.includes("https://files.yande.re/")) {
-        download = true;
-        file = url.substring(23);
-        file = file.substring(file.indexOf("/") + 1);
-        file = file.substring(0, file.indexOf("/"));
-        file += url.substring(url.lastIndexOf("."));
-        file = "culture/" + file;
+      if (tab.url.includes(".gelbooru.com/images/") ||
+      tab.url.includes("https://wimg.rule34.xxx//images/") ||
+      tab.url.includes("https://files.yande.re/")) {
+        injectJS(tab, "downloadImage.js");
+        setTimeout(() => {
+          browser.tabs.remove(tab.id);
+        }, 2000);
       }
-      if (download) {
-        browser.downloads.download({
-          url: url,
-          filename: file,
-        });
-        browser.tabs.remove(tab.id);
-      }
-      download = false;
-      return;
     });
   });
 }

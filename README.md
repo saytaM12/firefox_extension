@@ -1,7 +1,23 @@
 # firefox_extension
 
-this extension significantly eases batch downloading of images from selected sites.
+This Firefox extension eases batch navigation and downloading from Gelbooru, Rule34, Lolibooru, and Yande.re.
 
-to use just press Ctrl+, and a context menu will guide what to do next.
+Press `Ctrl+,` or use the toolbar popup to open the action menu.
 
-the main functionality consists of navigating the sites quickly and batch downloading images from open tabs.
+Available actions:
+
+- Search the current board with optional uncensored and score-sort modifiers
+- Open image pages from a supported board listing
+- Download currently open supported image pages
+- Open and prepare a listing for batch processing
+- Reload and process persistent loading or rate-limit errors
+- Remove duplicate board tabs
+- Open an artist on all supported boards
+- Sort supported tabs by artist rendition count
+
+## Diagnostics
+
+Logs use the `[Image Downloader]` prefix. To inspect background logs, open
+`about:debugging#/runtime/this-firefox`, find the extension, and select **Inspect**.
+Injected-script logs appear in the relevant tab's web console. Image URLs and search
+tags are not intentionally included in log messages.

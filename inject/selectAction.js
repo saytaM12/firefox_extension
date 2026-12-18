@@ -1,4 +1,7 @@
 function main() {
+  console.info("[Image Downloader] [action-menu] opened", {
+    site: window.location.hostname,
+  });
   let def = "o";
 
   let url = window.location.href;
@@ -22,23 +25,22 @@ function main() {
       });
     });
 
-    if (url.includes("gelbooru.com")) {
-      artists.forEach((artist) => {
-        if (document.getElementById("tags-search").value.includes(artist))
-          def = "l";
-      });
-    } else if (
+    const searchValue = (
+      url.includes("gelbooru.com")
+        ? document.getElementById("tags-search")
+        : document.getElementById("tags")
+    )?.value || "";
+    if (
+      url.includes("gelbooru.com") ||
       url.includes("rule34.xxx") ||
       url.includes("lolibooru.moe") ||
       url.includes("yande.re")
     ) {
-      artists.forEach((artist) => {
-        if (document.getElementById("tags").value.includes(artist)) def = "l";
-      });
+      if (artists.some((artist) => searchValue.includes(artist))) def = "l";
     }
   }
 
-  let text = prompt(
+  const text = prompt(
     "\
 s - (first) add to search bar\n\
     u - '-censored'\n\
@@ -52,7 +54,14 @@ c - open artist on all boards\n\
 k - sort tabs by number of artist renditions",
     def,
   );
-  browser.runtime.sendMessage({ type: "action", text: text });
+  if (text !== null) {
+    console.info("[Image Downloader] [action-menu] submitted action");
+    browser.runtime.sendMessage({ type: "action", text }).catch((error) => {
+      console.error("[Image Downloader] [action-menu] could not send action", error);
+    });
+  } else {
+    console.info("[Image Downloader] [action-menu] cancelled");
+  }
 }
 
 main();

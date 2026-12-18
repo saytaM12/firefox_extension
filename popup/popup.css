@@ -1,34 +1,29 @@
-html {
-    background-color: black;
+body {
+  width: 20rem;
+  margin: 0;
+  padding: 0.75rem;
+  color: white;
+  background: #111;
+  font-family: system-ui, sans-serif;
+}
+
+.actions {
+  display: grid;
+  gap: 0.5rem;
 }
 
 button {
-    color: black;
+  min-height: 2rem;
+  color: black;
+  cursor: pointer;
 }
 
-body {
-    width: 20rem;
+h1 {
+  margin-top: 0;
+  font-size: 1.1rem;
 }
 
-ul {
-    list-style-type: none;
-    padding-inline-start: 0;
-    margin: 1rem 0;
-}
-
-li {
-    padding: 0.25rem;
-}
-
-li:nth-child(odd) {
-    background: #80808030;
-}
-
-li:nth-child(even) {
-    background: #ffffff;
-}
-
-h3,
-p {
-    margin: 0;
+#status {
+  min-height: 1.25rem;
+  margin-bottom: 0;
 }

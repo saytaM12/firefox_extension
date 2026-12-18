@@ -1,35 +1,48 @@
 async function getCurrentTab() {
-    let queryOptions = { active: true, lastFocusedWindow: true };
-    // `tab` will either be a `tabs.Tab` instance or `undefined`.
-    let [tab] = await browser.tabs.query(queryOptions);
-    return tab;
+  const [tab] = await browser.tabs.query({
+    active: true,
+    lastFocusedWindow: true,
+  });
+  return tab;
 }
 
-async function executeScript() {
-    var tab = await getCurrentTab();
-    browser.scripting.executeScript({
-        target: { tabId: tab.id },
-        files: ["pogramming_inject/prog_inject.js"]
+async function injectCurrent(file) {
+  const tab = await getCurrentTab();
+  if (!tab) {
+    console.warn("[Image Downloader] [popup] no active tab to inject into");
+    return;
+  }
+  console.info("[Image Downloader] [popup] injecting action menu", {
+    tabId: tab.id,
+    file,
+  });
+  await browser.scripting.executeScript({
+    target: { tabId: tab.id },
+    files: [`inject/${file}`],
+  });
+  document.getElementById("status").textContent = "Action menu opened";
+}
+
+async function sendAction(text) {
+  console.info("[Image Downloader] [popup] sending action");
+  await browser.runtime.sendMessage({ type: "action", text });
+  document.getElementById("status").textContent = "Action started";
+}
+
+document.querySelectorAll("[data-action]").forEach((button) => {
+  button.addEventListener("click", () => {
+    const action = button.dataset.action;
+    const operation =
+      action === "menu"
+        ? injectCurrent("selectAction.js")
+        : sendAction(action);
+    Promise.resolve(operation).catch((error) => {
+      console.error("[Image Downloader] [popup] action failed", {
+        action,
+        error,
+      });
+      document.getElementById("status").textContent =
+        "Action failed; see the extension console.";
     });
-}
-
-
-async function main() {
-
-    let tab = await getCurrentTab();
-    let url = tab.url;
-
-    browser.tabs.create({url: url});
-
-}
-
-//main();
-
-var alert_button = document.getElementById("alert_button");
-alert_button.addEventListener(
-"click", () => alert("hello, extensions."), false);
-
-
-var img_button = document.getElementById("img_url_button");
-img_button.addEventListener(
-"click", () => executeScript(), false);
+  });
+});

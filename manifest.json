@@ -1,12 +1,12 @@
 {
     "name": "Image Downloader",
-    "description": "download multiple images (from specific sites only) at the same time",
-    "version": "1",
+    "description": "Batch open and download images from supported booru image boards.",
+    "version": "8",
     "manifest_version": 3,
     "browser_specific_settings": {
         "gecko": {
             "id": "oujezdsky.matyas@gmail.com",
-            "strict_min_version": "42.0"
+            "strict_min_version": "109.0"
         }
     },
     "icons": {
@@ -23,10 +23,18 @@
         "activeTab",
         "tabs",
         "downloads",
-        "scripting"
+        "scripting",
+        "storage"
     ],
     "host_permissions": [
-        "<all_urls>"
+        "*://gelbooru.com/*",
+        "*://*.gelbooru.com/*",
+        "*://rule34.xxx/*",
+        "*://*.rule34.xxx/*",
+        "*://lolibooru.moe/*",
+        "*://*.lolibooru.moe/*",
+        "*://yande.re/*",
+        "*://*.yande.re/*"
     ],
     "background": {
         "scripts": ["background.js"]

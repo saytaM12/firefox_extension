@@ -1,3 +1,5 @@
+const logPrefix = "[Image Downloader] [open-image]";
+
 function main() {
   let url = window.location.href;
   if (
@@ -8,6 +10,9 @@ function main() {
       (url.includes("yande.re") && url.includes("show"))
     )
   ) {
+    console.info(`${logPrefix} skipped non-image page`, {
+      site: window.location.hostname,
+    });
     return 0;
   }
 
@@ -27,29 +32,38 @@ function main() {
       });
     });
 
-    if (url.includes("gelbooru.com")) {
-      artists.forEach((artist) => {
-        const text = artist.innerText.replaceAll(" ", "_");
-        if (document.getElementById("tags-search").value.includes(text))
-          openImage = true;
-      });
-    } else if (
+    const searchValue = (
+      url.includes("gelbooru.com")
+        ? document.getElementById("tags-search")
+        : document.getElementById("tags")
+    )?.value || "";
+    if (
+      url.includes("gelbooru.com") ||
       url.includes("rule34.xxx") ||
       url.includes("lolibooru.moe") ||
       url.includes("yande.re")
     ) {
-      artists.forEach((artist) => {
-        const text = artist.innerText.replaceAll(" ", "_");
-        if (document.getElementById("tags").value.includes(text))
-          openImage = true;
-      });
+      openImage = artists.some((artist) =>
+        searchValue.includes(artist.innerText.replaceAll(" ", "_")),
+      );
     }
 
     if (!openImage) {
-      for (let i = 0; i < artists.length - 1; i++) {
-        window.open(artists[i].getAttribute("href"), "_blank");
+      if (artists.length > 0) {
+        console.info(`${logPrefix} opening artist tag pages`, {
+          count: artists.length,
+          site: window.location.hostname,
+        });
+        for (let i = 0; i < artists.length - 1; i++) {
+          const href = artists[i].getAttribute("href");
+          if (href) window.open(href, "_blank");
+        }
+        const lastHref = artists[artists.length - 1]?.getAttribute("href");
+        if (lastHref) window.location.assign(lastHref);
       }
-      window.open(artists[artists.length - 1].getAttribute("href"), "_self");
+      if (artists.length === 0) {
+        console.warn(`${logPrefix} artist tags were present but no artist links were usable`);
+      }
       return;
     }
   }
@@ -59,6 +73,7 @@ function main() {
   } else if (url.includes("lolibooru.moe") || url.includes("yande.re")) {
     searchText = "Download larger version";
   }
+  if (!searchText) return;
 
   const aTags = document.querySelectorAll("a");
   let found;
@@ -70,9 +85,18 @@ function main() {
     }
   }
 
-  found.click();
-
-  setTimeout(() => { window.close(); }, 1);
+  if (found) {
+    console.info(`${logPrefix} opening original image`, {
+      site: window.location.hostname,
+    });
+    found.click();
+    setTimeout(() => window.close(), 1);
+  } else {
+    console.warn(`${logPrefix} original-image link was not found`, {
+      site: window.location.hostname,
+      expectedText: searchText,
+    });
+  }
 }
 
 main();

@@ -2,27 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="popup.css" />
   </head>
   <body>
-    <template id="li_template">
-      <li>
-        <a>
-          <h3 class="title">Tab Title</h3>
-          <p class="pathname">Tab Pathname</p>
-        </a>
-      </li>
-    </template>
-
-    <h1>Original image</h1>
-    <button id="img_url_button">open Original image</button>
-    <ul></ul>
-    <h1>Alert</h1>
-    <button id="alert_button" style="color: black;">alert</button>
-    <ul></ul>
-
+    <h1>Image Downloader</h1>
+    <div class="actions" aria-label="Image downloader actions">
+      <button type="button" data-action="menu">Open action menu</button>
+      <button type="button" data-action="o">Open images</button>
+      <button type="button" data-action="d">Download open images</button>
+      <button type="button" data-action="l">Open and prepare current board</button>
+      <button type="button" data-action="y">Reload errors</button>
+      <button type="button" data-action="u">Remove duplicate tabs</button>
+      <button type="button" data-action="k">Sort tabs</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
     <script src="popup.js" type="module"></script>
   </body>
 </html>
